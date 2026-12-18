@@ -1,10 +1,11 @@
+import { Link } from 'react-router-dom';
 import Card from '../components/Card';
 import LinkButton from '../components/LinkButton';
 
 const FEATURES = [
-  { icon: '✍️', title: '기록', text: '오늘 배운 것을 제목·분류·내용으로 남겨요.' },
-  { icon: '🔎', title: '돌아보기', text: '분류별로 모아 보고, 상세 화면에서 다시 읽어요.' },
-  { icon: '🛠️', title: '고치기', text: '틀린 내용은 수정하고, 필요 없으면 삭제해요.' }
+  { icon: '✍️', title: '기록', to: '/logs/new', text: '오늘 배운 것을 제목·분류·내용으로 남겨요.' },
+  { icon: '🔎', title: '돌아보기', to: '/logs', text: '분류별로 모아 보고, 상세 화면에서 다시 읽어요.' },
+  { icon: '🛠️', title: '고치기', to: '/profile', text: '틀린 내용은 수정하고, 필요 없으면 삭제해요.' }
 ];
 
 export default function HomePage() {
@@ -24,7 +25,13 @@ export default function HomePage() {
 
       <section className="feature-grid" aria-label="주요 기능">
         {FEATURES.map((feature, index) => (
-          <Card key={feature.title} className="feature" style={{ '--i': index + 2 }}>
+          <Card
+            as={Link}
+            to={feature.to}
+            key={feature.title}
+            className="feature card--interactive"
+            style={{ '--i': index + 2 }}
+          >
             <div className="feature__icon" aria-hidden="true">
               {feature.icon}
             </div>
